@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { profile } from "@/lib/data";
+import { site } from "@/lib/content/profile";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${profile.site}/sitemap.xml` };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${site.url}/sitemap.xml`, host: site.url };
 }
