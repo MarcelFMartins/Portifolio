@@ -21,9 +21,10 @@ Nenhum texto fica dentro dos componentes. Tudo está em `lib/`:
 |---|---|
 | `lib/i18n/dictionaries.ts` | Textos de interface em PT e EN (hero, sobre, títulos, botões, modais, rodapé) |
 | `lib/content/profile.ts` | Nome, contatos, links, URL do site e caminho do currículo |
-| `lib/content/projects.ts` | Os 8 projetos em destaque (ordem, textos, stack, links, imagens, tamanho no Bento) |
+| `lib/content/projects.ts` | Os 8 projetos em destaque (ordem, textos, participação, stack, links, tamanho no Bento) |
+| `lib/content/shots.ts` | Telas de cada projeto, com título e legenda em PT/EN (galeria do modal) |
 | `lib/content/archive.ts` | "Outros trabalhos" |
-| `lib/content/expertise.ts` | Especialidades AI-First, AI Toolkit e stack por categoria |
+| `lib/content/expertise.ts` | Especialidades, ferramentas de IA, tecnologias de programação e infraestrutura |
 | `lib/content/career.ts` | Experiência, formação, cursos e idiomas |
 
 Campos traduzíveis usam o formato `{ pt: "...", en: "..." }`.
@@ -35,9 +36,17 @@ Em `projects.ts` / `archive.ts`, cada repositório tem `visibility: "public" | "
 
 ### Screenshots
 
-Ficam em `public/projects/*.webp` e são importadas estaticamente em `projects.ts` / `archive.ts` (o Next gera
-tamanhos responsivos e placeholder blur). Para trocar uma imagem, substitua o arquivo mantendo o nome — de preferência
-WebP, 1920×1200 (16:10).
+As telas dos projetos ficam em `public/projects/<slug>/NN-nome.webp` (1600 px de largura, WebP) e são listadas, com
+título e legenda, em `lib/content/shots.ts`. São importadas estaticamente, então o Next gera tamanhos responsivos,
+placeholder blur e dimensões fixas (sem layout shift). As imagens do arquivo continuam em `public/projects/*.webp`.
+
+- **Sistemas** (NodumBarber, NodumStudio, Agenda Interna, Painel DRE): capturas reais de cada aplicação rodando em um
+  ambiente de demonstração local, com banco próprio e dados fictícios desde a origem (nada vem de produção). Toda
+  captura tem o selo "Ambiente de demonstração · Dados fictícios", e o modal avisa isso abaixo da galeria (`demo: true`).
+- **Sites públicos** (Trotter, Help Multas Franquias, Help Turbo, Notória): capturas das páginas publicadas.
+
+Ao adicionar uma tela: salve o arquivo no padrão acima, importe em `shots.ts` e escreva título e legenda descrevendo
+apenas o que a tela mostra.
 
 ### Currículo
 

@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { OpenProjectButton } from "@/components/modals/ModalProvider";
 import type { ProjectView } from "@/lib/content/localize";
 
-type Props = { project: ProjectView; liveLabel: string; openLabel: string; priority?: boolean };
+type Props = { project: ProjectView; liveLabel: string; openLabel: string; screensLabel: string; priority?: boolean };
 
 const mediaHeight: Record<ProjectView["size"], string> = {
   feature: "aspect-[16/10] lg:aspect-auto lg:min-h-[420px] lg:flex-1",
@@ -23,7 +23,7 @@ const sizes: Record<ProjectView["size"], string> = {
   panorama: "(max-width: 719px) 100vw, 1260px",
 };
 
-export default function ProjectCard({ project, liveLabel, openLabel, priority }: Props) {
+export default function ProjectCard({ project, liveLabel, openLabel, screensLabel, priority }: Props) {
   const large = project.size === "feature";
   return (
     <article data-size={project.size} className="card project-card group">
@@ -36,6 +36,9 @@ export default function ProjectCard({ project, liveLabel, openLabel, priority }:
           placeholder="blur"
           priority={priority}
         />
+        <span className="project-count mono-meta" aria-hidden="true">
+          {String(project.images.length).padStart(2, "0")} {screensLabel}
+        </span>
       </div>
 
       <div className={`flex flex-col gap-4 p-5 sm:p-6 ${large ? "lg:p-8" : ""}`}>

@@ -4,13 +4,13 @@ import { useRef, useState } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 type Category = { id: string; title: string; items: string[] };
-type Props = { dict: Dictionary["stack"]; categories: Category[] };
+type Props = { dict: Dictionary["stack"]; categories: Category[]; children?: React.ReactNode };
 
 /**
  * Stack by area as accessible tabs (roving tabindex, arrow keys, Home/End), so only one
  * category is on screen at a time. All panels stay in the DOM for crawlers and no-JS.
  */
-export default function TechStack({ dict, categories }: Props) {
+export default function TechStack({ dict, categories, children }: Props) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -102,6 +102,7 @@ export default function TechStack({ dict, categories }: Props) {
             ))}
           </div>
         </div>
+        {children}
       </div>
     </section>
   );

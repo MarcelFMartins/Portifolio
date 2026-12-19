@@ -2,9 +2,9 @@ import type { Locale } from "./config";
 
 const pt = {
   meta: {
-    title: "Marcel Martins — Desenvolvedor de Soluções Digitais | AI-First Developer",
+    title: "Marcel Martins — AI-First Developer | Digital Solutions",
     description:
-      "Portfólio de Marcel Ferreira Martins: sistemas, plataformas e automações construídos com inteligência artificial no centro do processo de desenvolvimento.",
+      "Desenvolvedor de Soluções Digitais. Desenvolvimento Full Stack, inteligência artificial, Prompt Engineering e automação de processos.",
   },
   skip: "Pular para o conteúdo",
   nav: {
@@ -41,9 +41,10 @@ const pt = {
   projects: {
     label: "Projetos selecionados",
     title: "Sistemas e sites em produção.",
-    intro: "Oito trabalhos, de SaaS de gestão a sites institucionais. Selecione um projeto para ver o contexto, as funcionalidades e a stack.",
+    intro: "Oito trabalhos, de SaaS de gestão a sites institucionais. Selecione um projeto para ver as telas, o contexto, as funcionalidades e a stack.",
     live: "Publicado",
     open: "Ver detalhes de",
+    screens: "telas",
   },
   archive: {
     label: "Outros trabalhos",
@@ -68,6 +69,15 @@ const pt = {
     viewImage: "Ver imagem",
     gallery: "Galeria de imagens",
     of: "de",
+    context: "Contexto",
+    participation: "Minha participação",
+    prevImage: "Imagem anterior",
+    nextImage: "Próxima imagem",
+    enlarge: "Ampliar imagem",
+    closeEnlarged: "Fechar imagem ampliada",
+    screens: "telas",
+    demoNote: "Capturas de um ambiente de demonstração, com dados fictícios.",
+    liveNote: "Capturas das páginas publicadas.",
   },
   expertise: {
     label: "Especialidades",
@@ -77,14 +87,19 @@ const pt = {
     complementary: "Complementar",
   },
   toolkit: {
-    label: "AI Toolkit",
+    label: "Ferramentas de IA",
     title: "Ferramentas do processo",
     intro: "Ferramentas de IA usadas no dia a dia de desenvolvimento. Sem notas de proficiência: o resultado está nos projetos.",
   },
   stack: {
-    label: "Stack técnica",
-    title: "Tecnologias por área.",
+    label: "Tecnologias de programação",
+    title: "Linguagens, frameworks e bibliotecas por área.",
     categories: "Categorias",
+  },
+  infra: {
+    label: "Infraestrutura",
+    title: "Publicação e operação.",
+    intro: "Competência complementar: servidores próprios, publicação e operação das aplicações — inclusive com agentes de IA via MCP.",
   },
   experience: {
     label: "Experiência",
@@ -144,9 +159,9 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    title: "Marcel Martins — Digital Solutions Developer | AI-First Developer",
+    title: "Marcel Martins — AI-First Developer | Digital Solutions",
     description:
-      "Portfolio of Marcel Ferreira Martins: systems, platforms and automations built with artificial intelligence at the core of the development process.",
+      "Digital Solutions Developer. Full stack development, artificial intelligence, prompt engineering and process automation.",
   },
   skip: "Skip to content",
   nav: {
@@ -183,9 +198,10 @@ const en: Dictionary = {
   projects: {
     label: "Selected work",
     title: "Systems and sites in production.",
-    intro: "Eight projects, from management SaaS to corporate websites. Select a project to see the context, features and stack.",
+    intro: "Eight projects, from management SaaS to corporate websites. Select a project to see the screens, context, features and stack.",
     live: "Live",
     open: "View details for",
+    screens: "screens",
   },
   archive: {
     label: "Other work",
@@ -210,6 +226,15 @@ const en: Dictionary = {
     viewImage: "View image",
     gallery: "Image gallery",
     of: "of",
+    context: "Context",
+    participation: "My role",
+    prevImage: "Previous image",
+    nextImage: "Next image",
+    enlarge: "Enlarge image",
+    closeEnlarged: "Close enlarged image",
+    screens: "screens",
+    demoNote: "Screens from a demo environment with fictitious data.",
+    liveNote: "Screens of the live pages.",
   },
   expertise: {
     label: "Expertise",
@@ -219,14 +244,19 @@ const en: Dictionary = {
     complementary: "Complementary",
   },
   toolkit: {
-    label: "AI Toolkit",
+    label: "AI tools",
     title: "Tools of the process",
     intro: "AI tools I use in day-to-day development. No proficiency scores: the results are in the projects.",
   },
   stack: {
-    label: "Tech stack",
-    title: "Technologies by area.",
+    label: "Programming technologies",
+    title: "Languages, frameworks and libraries by area.",
     categories: "Categories",
+  },
+  infra: {
+    label: "Infrastructure",
+    title: "Shipping and running.",
+    intro: "Complementary skill: self-managed servers, shipping and running applications — including with AI agents over MCP.",
   },
   experience: {
     label: "Experience",

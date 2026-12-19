@@ -18,7 +18,7 @@ export default function ProjectsSection({ dict, projects }: Props) {
 
         <div className="bento" data-stagger>
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} liveLabel={dict.live} openLabel={dict.open} />
+            <ProjectCard key={project.slug} project={project} liveLabel={dict.live} openLabel={dict.open} screensLabel={dict.screens} />
           ))}
         </div>
       </div>

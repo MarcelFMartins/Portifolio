@@ -10,13 +10,14 @@ import ProjectArchive from "@/components/sections/ProjectArchive";
 import AIFirstSection from "@/components/sections/AIFirstSection";
 import AIToolkit from "@/components/sections/AIToolkit";
 import TechStack from "@/components/sections/TechStack";
+import InfraBlock from "@/components/sections/InfraBlock";
 import ExperienceTimeline from "@/components/sections/ExperienceTimeline";
 import EducationSection from "@/components/sections/EducationSection";
 import ContactSection from "@/components/sections/ContactSection";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale } from "@/lib/i18n/config";
 import { getArchive, getProjects } from "@/lib/content/localize";
-import { specialties, stackCategories, toolkit } from "@/lib/content/expertise";
+import { infrastructure, specialties, stackCategories, toolkit } from "@/lib/content/expertise";
 import { experiences } from "@/lib/content/career";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -56,7 +57,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <ProjectArchive dict={dict.archive} external={dict.external} items={getArchive(lang)} />
         <AIFirstSection lang={lang} dict={dict.expertise} specialties={specialties} />
         <AIToolkit dict={dict.toolkit} groups={toolkit} />
-        <TechStack dict={dict.stack} categories={stackCategories.map((c) => ({ id: c.id, title: c.title[lang], items: c.items }))} />
+        <TechStack dict={dict.stack} categories={stackCategories.map((c) => ({ id: c.id, title: c.title[lang], items: c.items }))}>
+          <InfraBlock dict={dict.infra} groups={infrastructure.map((g) => ({ title: g.title[lang], items: g.items[lang] }))} />
+        </TechStack>
         <ExperienceTimeline lang={lang} dict={dict.experience} items={experiences} />
         <EducationSection lang={lang} dict={dict.education} />
         <ContactSection lang={lang} dict={dict.contact} external={dict.external} />
