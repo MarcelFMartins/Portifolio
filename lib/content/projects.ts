@@ -1,21 +1,6 @@
-import type { StaticImageData } from "next/image";
 import type { L } from "@/lib/i18n/config";
 
-import barber1 from "@/public/projects/nodumbarber-1.webp";
-import barber2 from "@/public/projects/nodumbarber-2.webp";
-import studio1 from "@/public/projects/nodumstudio-1.webp";
-import studio2 from "@/public/projects/nodumstudio-2.webp";
-import agenda1 from "@/public/projects/agenda-interna-1.webp";
-import agenda2 from "@/public/projects/agenda-interna-2.webp";
-import dre1 from "@/public/projects/painel-dre-1.webp";
-import trotter1 from "@/public/projects/trotter-1.webp";
-import trotter2 from "@/public/projects/trotter-2.webp";
-import helpMultas1 from "@/public/projects/help-multas-1.webp";
-import helpMultas2 from "@/public/projects/help-multas-2.webp";
-import helpTurbo1 from "@/public/projects/helpturbo-1.webp";
-import helpTurbo2 from "@/public/projects/helpturbo-2.webp";
-import notoria1 from "@/public/projects/notoria-1.webp";
-import notoria2 from "@/public/projects/notoria-2.webp";
+import { shots, type Shot } from "./shots";
 
 export type RepoLink = {
   label: L;
@@ -24,7 +9,7 @@ export type RepoLink = {
   visibility: "public" | "private";
 };
 
-export type Shot = { image: StaticImageData; alt: L };
+export type { Shot };
 export type StackGroup = { label: L; items: string[] };
 
 /** Bento cell shape on desktop. Tablet and mobile get their own simpler layout. */
@@ -46,6 +31,10 @@ export type FeaturedProject = {
   live?: string;
   repos: RepoLink[];
   note?: L;
+  /** What I did on the project (shown as "Minha participação"). */
+  participation: L;
+  /** Screens captured in a local demo environment with fictitious data. */
+  demo?: boolean;
   images: Shot[];
   size: BentoSize;
 };
@@ -109,10 +98,12 @@ export const featuredProjects: FeaturedProject[] = [
       { label: FRONT, url: "https://github.com/MarcelFMartins/barber-frontend", visibility: "private" },
       { label: BACK, url: "https://github.com/MarcelFMartins/barber-backend", visibility: "private" },
     ],
-    images: [
-      { image: barber1, alt: { pt: "Tela de entrada do NodumBarber, com resumo da agenda do dia", en: "NodumBarber sign-in screen with a summary of the day's schedule" } },
-      { image: barber2, alt: { pt: "Cadastro de nova barbearia no NodumBarber", en: "NodumBarber sign-up screen for a new barbershop" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento de ponta a ponta, com IA no centro do processo: modelagem das regras de negócio, arquitetura em dois repositórios, front-end, back-end, testes, cobrança e publicação.",
+      en: "End-to-end development with AI at the core of the process: business rules, two-repository architecture, front-end, back-end, tests, billing and deployment.",
+    },
+    demo: true,
+    images: shots.nodumbarber,
     size: "feature",
   },
   {
@@ -165,10 +156,12 @@ export const featuredProjects: FeaturedProject[] = [
       { label: FRONT, url: "https://github.com/MarcelFMartins/studio-frontend", visibility: "private" },
       { label: BACK, url: "https://github.com/MarcelFMartins/studio-backend", visibility: "private" },
     ],
-    images: [
-      { image: studio1, alt: { pt: "Tela de entrada do NodumStudio em modo escuro", en: "NodumStudio sign-in screen in dark mode" } },
-      { image: studio2, alt: { pt: "Cadastro do NodumStudio com escolha do tipo de negócio", en: "NodumStudio sign-up with business type selection" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento de ponta a ponta, adaptando a base do NodumBarber a outros segmentos: regras de negócio, front-end, back-end, testes e publicação, com IA no centro do processo.",
+      en: "End-to-end development, adapting the NodumBarber core to other segments: business rules, front-end, back-end, tests and deployment, with AI at the core of the process.",
+    },
+    demo: true,
+    images: shots.nodumstudio,
     size: "side",
   },
   {
@@ -225,10 +218,12 @@ export const featuredProjects: FeaturedProject[] = [
       { label: FRONT, url: "https://github.com/MarcelFMartins/tarefas-front-end", visibility: "private" },
       { label: BACK, url: "https://github.com/MarcelFMartins/tarefas-back-end", visibility: "private" },
     ],
-    images: [
-      { image: agenda1, alt: { pt: "Tela de acesso da Agenda Interna", en: "Agenda Interna sign-in screen" } },
-      { image: agenda2, alt: { pt: "Relatório de produtividade da Agenda Interna", en: "Agenda Interna productivity report" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento de ponta a ponta, com IA no centro do processo: front-end sem framework, API em Express e PostgreSQL, segurança de sessão e publicação, evoluindo o sistema conforme o uso diário da equipe.",
+      en: "End-to-end development with AI at the core of the process: framework-free front-end, Express and PostgreSQL API, session security and deployment, evolving the system with the team's daily use.",
+    },
+    demo: true,
+    images: shots["agenda-interna"],
     size: "half",
   },
   {
@@ -281,7 +276,12 @@ export const featuredProjects: FeaturedProject[] = [
       pt: "Código-fonte privado.",
       en: "Source code is private.",
     },
-    images: [{ image: dre1, alt: { pt: "Tela de acesso do Painel de Indicadores Financeiros", en: "Financial Indicators Dashboard sign-in screen" } }],
+    participation: {
+      pt: "Desenvolvimento de ponta a ponta, com IA no centro do processo: parsers de planilhas e PDFs, cálculo dos indicadores, painel com gráficos, migração de SQLite para PostgreSQL e a camada de assinatura.",
+      en: "End-to-end development with AI at the core of the process: spreadsheet and PDF parsers, KPI calculations, the charted dashboard, the SQLite-to-PostgreSQL migration and the subscription layer.",
+    },
+    demo: true,
+    images: shots["painel-dre"],
     size: "half",
   },
   {
@@ -324,10 +324,11 @@ export const featuredProjects: FeaturedProject[] = [
     cardTech: ["Next.js", "Firebase", "OpenStreetMap"],
     live: "https://trotterturismo.com.br/",
     repos: [{ label: { pt: "Repositório (v2)", en: "Repository (v2)" }, url: "https://github.com/TROTTER-Turismo/Trotter-V2", visibility: "public" }],
-    images: [
-      { image: trotter1, alt: { pt: "Página inicial da Trotter", en: "Trotter home page" } },
-      { image: trotter2, alt: { pt: "Seção Como funciona da Trotter", en: "Trotter's How it works section" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento da plataforma: interface, busca por localização com OpenStreetMap, contas de usuário e publicação.",
+      en: "Platform development: interface, location search with OpenStreetMap, user accounts and deployment.",
+    },
+    images: shots.trotter,
     size: "wide",
   },
   {
@@ -372,10 +373,11 @@ export const featuredProjects: FeaturedProject[] = [
     cardTech: ["React", "GSAP", "Tailwind 4"],
     live: "https://franquias.helpmultas.com.br/",
     repos: [{ label: { pt: "Repositório", en: "Repository" }, url: "https://github.com/MarcelFMartins/lp-help-multas-v2", visibility: "public" }],
-    images: [
-      { image: helpMultas1, alt: { pt: "Topo da landing page Help Multas Franquias com formulário", en: "Help Multas Franchise landing page hero with the form" } },
-      { image: helpMultas2, alt: { pt: "Seção de números da rede Help Multas", en: "Help Multas network figures section" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento da landing page e da integração serverless que envia as candidaturas ao CRM de expansão.",
+      en: "Built the landing page and the serverless integration that sends applications to the expansion CRM.",
+    },
+    images: shots["help-multas"],
     size: "narrow",
   },
   {
@@ -415,10 +417,11 @@ export const featuredProjects: FeaturedProject[] = [
     cardTech: ["Next.js 16", "GSAP", "Lenis"],
     live: "https://www.helpturbo.com.br/",
     repos: [{ label: { pt: "Repositório", en: "Repository" }, url: "https://github.com/MarcelFMartins/SiteHelpTurbo", visibility: "private" }],
-    images: [
-      { image: helpTurbo1, alt: { pt: "Página inicial do site da HelpTurbo", en: "HelpTurbo website home page" } },
-      { image: helpTurbo2, alt: { pt: "Seção de canais conectados do site da HelpTurbo", en: "HelpTurbo connected channels section" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento do site: estrutura de conteúdo, animações, formulário de leads e SEO técnico.",
+      en: "Built the website: content structure, animations, lead form and technical SEO.",
+    },
+    images: shots["help-turbo"],
     size: "narrow",
   },
   {
@@ -460,10 +463,11 @@ export const featuredProjects: FeaturedProject[] = [
     cardTech: ["Next.js 16", "Tailwind 4", "GSAP"],
     live: "https://notoria-navy.vercel.app/",
     repos: [{ label: { pt: "Repositório", en: "Repository" }, url: "https://github.com/MarcelFMartins/SiteNotoria", visibility: "private" }],
-    images: [
-      { image: notoria1, alt: { pt: "Página inicial do site da Notória Arquitetura", en: "Notória Architecture website home page" } },
-      { image: notoria2, alt: { pt: "Seção de projetos em destaque do site da Notória", en: "Notória featured projects section" } },
-    ],
+    participation: {
+      pt: "Desenvolvimento do site: portfólio com página para cada projeto, galerias otimizadas e animações.",
+      en: "Built the website: portfolio with a page per project, optimized galleries and animations.",
+    },
+    images: shots.notoria,
     size: "wide",
   },
 ];

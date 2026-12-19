@@ -67,6 +67,8 @@ export default function Dialog({ onClosed, labelledBy, describedBy, wrapperClass
 
     const onCancel = (event: Event) => {
       event.preventDefault();
+      // An enlarged image inside the dialog handles Escape itself.
+      if (dialog.querySelector("[data-lightbox]")) return;
       requestClose();
     };
     const onClose = () => {

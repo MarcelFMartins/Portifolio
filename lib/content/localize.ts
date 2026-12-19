@@ -19,7 +19,9 @@ export type ProjectView = {
   live?: string;
   repos: { label: string; url: string; visibility: "public" | "private" }[];
   note?: string;
-  images: { image: StaticImageData; alt: string }[];
+  participation: string;
+  demo: boolean;
+  images: { image: StaticImageData; title: string; caption: string; alt: string }[];
   size: BentoSize;
 };
 
@@ -50,7 +52,14 @@ export function getProjects(lang: Locale): ProjectView[] {
     live: p.live,
     repos: p.repos.map((r) => ({ label: r.label[lang], url: r.url, visibility: r.visibility })),
     note: p.note?.[lang],
-    images: p.images.map((s) => ({ image: s.image, alt: s.alt[lang] })),
+    participation: p.participation[lang],
+    demo: Boolean(p.demo),
+    images: p.images.map((s) => ({
+      image: s.image,
+      title: s.title[lang],
+      caption: s.caption[lang],
+      alt: `${p.name} — ${s.title[lang]}. ${s.caption[lang]}`,
+    })),
     size: p.size,
   }));
 }

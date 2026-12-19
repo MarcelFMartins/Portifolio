@@ -145,18 +145,18 @@ export const stackCategories: StackCategory[] = [
     items: ["n8n", "Playwright", "PyAutoGUI", "Meta Ads API", "Google Sheets", "MCP"],
   },
   {
-    id: "ai",
-    title: { pt: "Inteligência artificial", en: "Artificial intelligence" },
-    items: ["Claude Code", "Claude", "ChatGPT", "Codex", "Cursor", "Gemini", "Langfuse", "ElevenLabs"],
-  },
-  {
-    id: "infra",
-    title: { pt: "Infraestrutura e entrega", en: "Infrastructure & delivery" },
-    items: ["Git", "GitHub", "VPS Linux", "Ubuntu Server", "Dokploy", "Vercel", "Nginx", "PM2"],
-  },
-  {
     id: "tools",
     title: { pt: "Testes e ferramentas", en: "Testing & tools" },
     items: ["Jest", "Playwright", "Streamlit", "SheetJS", "Chart.js", "Remotion"],
   },
+];
+
+export type InfraGroup = { title: L; items: L<string[]> };
+
+/** Complementary skill, kept apart from the programming stack. */
+export const infrastructure: InfraGroup[] = [
+  { title: { pt: "Servidores", en: "Servers" }, items: { pt: ["VPS Linux", "Ubuntu Server", "Nginx", "PM2"], en: ["Linux VPS", "Ubuntu Server", "Nginx", "PM2"] } },
+  { title: { pt: "Publicação", en: "Deployment" }, items: { pt: ["Vercel", "Dokploy", "Docker"], en: ["Vercel", "Dokploy", "Docker"] } },
+  { title: { pt: "Versionamento", en: "Version control" }, items: { pt: ["Git", "GitHub"], en: ["Git", "GitHub"] } },
+  { title: { pt: "Operação", en: "Operations" }, items: { pt: ["Serviços self-hosted", "MCP para operações e deploy"], en: ["Self-hosted services", "MCP for ops and deployment"] } },
 ];
