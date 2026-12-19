@@ -111,7 +111,7 @@ export default function HeaderFloating({ lang, dict, items }: Props) {
           <div className="relative hidden md:block">
             <span
               aria-hidden="true"
-              className="nav-indicator absolute left-0 top-1/2 h-9 -translate-y-1/2 rounded-full bg-elevated"
+              className="nav-indicator absolute left-0 top-1/2 h-9 rounded-full bg-elevated"
               style={{ transform: `translate(${indicator.x}px, -50%)`, width: indicator.w, opacity: indicator.visible ? 1 : 0 }}
             />
             <ul ref={linksRef} className="flex items-center">
