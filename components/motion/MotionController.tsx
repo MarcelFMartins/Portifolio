@@ -10,6 +10,8 @@ type Tier = "full" | "lite" | "off";
  *    and only below the fold);
  *  - GSAP + ScrollTrigger are imported on idle; Lenis only on desktop pointers with full motion;
  *  - "lite" (save-data, slow network, low-memory phones) keeps fades but drops movement/parallax;
+ *  - touch / narrow screens get a short, opacity-only fade that starts as a block enters the
+ *    screen, with no word-by-word headings, so fast flicks never show empty gaps or cascades;
  *  - "off" (prefers-reduced-motion) loads nothing.
  */
 export default function MotionController() {
@@ -27,45 +29,54 @@ export default function MotionController() {
       gsap.registerPlugin(ScrollTrigger);
 
       const full = tier === "full";
+      // Phones and tablets: small viewport, momentum scrolling. Reveal earlier, faster, without movement.
+      const compact = matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+      const move = full && !compact;
       const ctx = gsap.context(() => {
         const vh = window.innerHeight;
         const belowFold = (el: Element) => el.getBoundingClientRect().top > vh * 0.92;
-
-        // Section blocks
-        const blocks = gsap.utils.toArray<HTMLElement>("[data-reveal]").filter(belowFold);
-        gsap.set(blocks, { opacity: 0, y: full ? 28 : 0 });
-        ScrollTrigger.batch(blocks, {
-          start: "top 88%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, { opacity: 1, y: 0, duration: full ? 0.9 : 0.5, ease: "expo.out", stagger: 0.08, overwrite: true }),
-        });
-
-        // Word-by-word headings
-        gsap.utils.toArray<HTMLElement>("[data-split]").forEach((heading) => {
-          if (!belowFold(heading)) return;
-          const words = heading.querySelectorAll(".split-word");
-          gsap.set(words, { opacity: 0, y: full ? "0.45em" : 0 });
-          ScrollTrigger.create({
-            trigger: heading,
-            start: "top 88%",
+        const reveal = (items: HTMLElement[], y: number, duration: number, stagger: number, start = "top 88%") => {
+          if (!items.length) return;
+          gsap.set(items, { opacity: 0, y: move ? y : 0 });
+          ScrollTrigger.batch(items, {
+            start: compact ? "top 115%" : start,
             once: true,
-            onEnter: () =>
-              gsap.to(words, { opacity: 1, y: 0, duration: full ? 0.8 : 0.45, ease: "expo.out", stagger: full ? 0.035 : 0.015 }),
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                opacity: 1,
+                y: 0,
+                duration: compact ? 0.35 : duration,
+                ease: compact ? "power2.out" : "expo.out",
+                stagger: compact ? 0.04 : stagger,
+                overwrite: true,
+                ...(compact && { clearProps: "opacity,transform" }),
+              }),
           });
-        });
+        };
+
+        // Section blocks; on compact screens split headings fade as one block.
+        const blocks = gsap.utils.toArray<HTMLElement>(compact ? "[data-reveal], [data-split]" : "[data-reveal]");
+        reveal(blocks.filter(belowFold), 28, full ? 0.9 : 0.5, 0.08);
+
+        // Word-by-word headings (larger screens only)
+        if (!compact) {
+          gsap.utils.toArray<HTMLElement>("[data-split]").forEach((heading) => {
+            if (!belowFold(heading)) return;
+            const words = heading.querySelectorAll(".split-word");
+            gsap.set(words, { opacity: 0, y: full ? "0.45em" : 0 });
+            ScrollTrigger.create({
+              trigger: heading,
+              start: "top 88%",
+              once: true,
+              onEnter: () =>
+                gsap.to(words, { opacity: 1, y: 0, duration: full ? 0.8 : 0.45, ease: "expo.out", stagger: full ? 0.035 : 0.015 }),
+            });
+          });
+        }
 
         // Children in sequence (cards, list rows)
         gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
-          const items = Array.from(group.children).filter(belowFold);
-          if (!items.length) return;
-          gsap.set(items, { opacity: 0, y: full ? 32 : 0 });
-          ScrollTrigger.batch(items, {
-            start: "top 90%",
-            once: true,
-            onEnter: (batch) =>
-              gsap.to(batch, { opacity: 1, y: 0, duration: full ? 0.85 : 0.45, ease: "expo.out", stagger: 0.07, overwrite: true }),
-          });
+          reveal(Array.from(group.children).filter(belowFold) as HTMLElement[], 32, full ? 0.85 : 0.45, 0.07, "top 90%");
         });
 
         // Lines that draw in (timeline rail)
@@ -121,7 +132,7 @@ export default function MotionController() {
       const onFocusIn = (e: FocusEvent) => {
         const hidden: Element[] = [];
         for (let el = e.target as HTMLElement | null; el && el !== document.body; el = el.parentElement) {
-          if (el.matches("[data-reveal], [data-stagger] > *") && getComputedStyle(el).opacity !== "1") hidden.push(el);
+          if (el.matches("[data-reveal], [data-split], [data-stagger] > *") && getComputedStyle(el).opacity !== "1") hidden.push(el);
         }
         if (hidden.length) gsap.to(hidden, { opacity: 1, y: 0, duration: 0.2, overwrite: true });
       };
